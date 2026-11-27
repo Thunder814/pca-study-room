@@ -1,0 +1,17 @@
+Slide 1
+Good afternoon. I'm Jack Xu. My project focuses on linear PCA. I want to understand how changing variable scales, and choosing how many components to keep, affects the way we represent the data.
+
+Slide 2
+So far, I've studied the maximum-variance idea and its links to eigenvectors and SVD. I've also compared two PCA methods in R, using 178 wines and 13 measurements. The first two components explain 99.98 percent without standardisation, but 55.41 percent with it. These percentages use different scales. The larger number alone does not mean a better representation: Proline dominates the raw variation.
+
+Slide 3
+For the new experiment, I kept the same wines and divided only Proline by one thousand. Look at the coefficients on the left. Before this change, PC1 mainly follows Proline. Afterwards, it mainly follows Magnesium. Dividing Proline by one thousand divides its variance by one million. On the right, standardised PCA stays the same. The formula explains why: the values, mean and standard deviation are all divided by the same positive number, so that number cancels. I also checked the scores after sign alignment. The largest difference was about three times ten to the minus fourteen, which is negligible here.
+
+Slide 4
+The plots show the effect on the same wines. Across the top row, both the layout and axis scales change. Across the bottom row, the standardised plots look identical. Each point is one wine. The colours and shapes show the known cultivars; those labels were not used to calculate the PCA directions.
+
+Slide 5
+My next step is to choose how many components to keep. Here, reconstruction means using the retained scores to approximate the original data. For the same standardised data used to fit PCA, the relative squared reconstruction error equals one minus the proportion of variance retained. I plan to check this in R for one to thirteen components, then use a scree plot and clearly stated variance thresholds to justify my choice.
+
+Slide 6
+Finally, I plan to test sensitivity to one outlier. I'll keep the main data fixed and move one added point along a direction that is not aligned with the original PC1. The marked positions are separate trials of the same point. I'll re-centre and refit each time, then measure the angle between the old and new axes. The absolute value in the formula prevents a simple sign reversal from counting as a change of direction. Thank you. I'm happy to take questions.

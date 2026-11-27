@@ -22,3 +22,10 @@ Wine data are from UCI Wine: https://archive.ics.uci.edu/dataset/109/wine (origi
 ## Updating
 
 Edit the relevant static files, commit to `main`, and wait for the Pages build. Keep links and data filenames consistent. Reader progress and notes use local browser storage only.
+
+
+## Milestone 2 expanded course (2026-11-27)
+
+https://thunder814.github.io/pca-study-room/milestone2/
+
+36 bilingual chapters, five mathematical widgets, Windows/R walkthroughs, six main slide explanations and 25 viva questions. Original courses are preserved. Course R examples and widget mathematics were checked; new teaching demonstrations remain labelled separately from the student’s completed research.
