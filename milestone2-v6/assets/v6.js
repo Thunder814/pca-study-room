@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 $$('.point-slide').forEach(b=>b.addEventListener('click',()=>{
  const n=b.dataset.slide,guide=$('guide-'+n),r=b.dataset.region.split(',').map(Number),overlay=guide.querySelector('.focus-region');
  overlay.hidden=false;['left','top','width','height'].forEach((k,i)=>overlay.style[k]=r[i]+'%');
- b.closest('.chapter').querySelectorAll('.mapping').forEach(x=>x.classList.remove('active'));b.closest('.mapping').classList.add('active');
+ b.closest('.slide-lesson').querySelectorAll('.mapping').forEach(x=>x.classList.remove('active'));b.closest('.mapping').classList.add('active');
  $('guide-status-'+n).textContent='当前指图 / Point here: '+b.closest('.mapping').querySelector('h3').textContent;
  guide.scrollIntoView({block:'center',behavior:'instant'});
 }));
@@ -18,7 +18,7 @@ const prompts=[
  'Planned · fewer coordinates vs lost variation · same fitted Z · relative squared error = 1 − retained proportion · justify k',
  'Planned · fixed main data · one point on a fixed off-axis ray · separate d1/d2/d3 trials · re-centre · unit vectors · absolute dot product'
 ];
-const scripts=$$('.speech[data-script]').slice(0,6).map(el=>el.textContent);
+const scripts=$$('.speech[data-script]').sort((a,b)=>Number(a.dataset.script)-Number(b.dataset.script)).slice(0,6).map(el=>el.textContent);
 for(let n=1;n<=6;n++){const o=document.createElement('option');o.value=n-1;o.textContent='Slide '+n;$('rehearsal-slide').append(o);}
 function showScript(){let n=+$('rehearsal-slide').value;$('rehearsal-text').textContent=$('prompt-only').checked?prompts[n]:scripts[n];}
 $('rehearsal-slide').onchange=showScript;$('prompt-only').onchange=showScript;showScript();
