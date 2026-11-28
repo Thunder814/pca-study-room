@@ -1,0 +1,47 @@
+Slide 1
+Good afternoon, everyone. I'm Jack Xu. For MATH3002, I propose Direction 1 on Linear PCA: how variable scales and the number of retained components affect how PCA represents data.
+
+Slide 2
+So far, I've studied maximum variance, eigenvectors, and SVD, and compared centred-only and standardised PCA in R on 178 wines.
+
+In the table, the proportion of raw variance explained by centred-only PC1 and PC2 is 99.98% — driven by Proline — versus 55.41% after standardisation.
+
+Since both methods use different scales, 99.98% alone does not mean centred-only is better.
+
+Slide 3
+Keeping the same wines, I divided only Proline by 1,000.
+
+On the left, for centred-only PCA, the proportion of variance explained by PC1 drops from roughly 99.8% to 90.9%. More importantly — with exact coefficients in the table — PC1 switches from mainly reflecting Proline to mainly reflecting Magnesium. That happens because dividing Proline by one thousand reduces its variance to one millionth of its original value.
+
+On the right, after standardisation, PC1 and PC2 together still explain 55.41% of the variance. Here, the values, the sample mean, and the standard deviation are all divided by the same positive constant c, so c cancels out.
+
+After sign alignment, with no flips, the maximum score difference is 3.44 times 10 to the minus 14.
+
+Slide 4
+These four scatter plots show that contrast directly for the same wines.
+
+In the top row, for centred-only PCA, rescaling Proline changes the pattern of points and the axis ranges. In the bottom row, standardised PCA looks identical before and after rescaling.
+
+Note that cultivar symbols are visual reference only — all four fits are strictly unsupervised.
+
+Slide 5
+For Semester 2, my first planned step is component selection: how much variation can I discard to use fewer coordinates?
+
+On the left, for the same fitted standardised matrix Z and scale, relative squared reconstruction error equals one minus the cumulative proportion of variance explained.
+
+In R, I plan to verify this for k = 1 to 13, and use a scree plot with stated thresholds to justify k.
+
+Slide 6
+Finally, I plan a controlled 2D outlier simulation.
+
+On the right, I'll keep the main data fixed and move one added point farther out along a fixed direction that is not aligned with the original PC1. The marked positions d1, d2, and d3 are separate trials of that same point.
+
+At each distance, I'll re-centre, refit, and measure the tilt between unit-length directions w0 and w(d); the absolute dot product prevents sign flips looking like 180-degree rotations.
+
+Thank you — I'm happy to take questions.
+
+Slide 7
+This page supports questions about the mathematics. The columns of the centred data matrix are measurements and the rows are wines. PCA maximises the variance of a unit-length weighted combination. The covariance eigenvectors solve this problem. SVD gives the same directions without explicitly forming the covariance matrix.
+
+Slide 8
+The full numerical checks show agreement across all thirteen standardised components. Coefficients and scores were compared after sign alignment, although no signs flipped in this run. The practical tolerance is ten to the minus ten; it is not a universal definition of machine precision.

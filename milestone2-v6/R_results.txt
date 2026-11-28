@@ -1,0 +1,47 @@
+R version: R version 4.6.2 (2026-10-29 ucrt) 
+Data: 178 wines; 13 numeric measurements
+
+[A1] Unstandardised component variance (%)
+                     PC1      PC2      PC3
+Original        99.80912 0.173592 0.009496
+Proline_div1000 90.91056 5.135319 2.498830
+
+[A2] Signed PC1 coefficients, union of top 3 variables from each fit
+          Variable   Original_PC1   Rescaled_PC1
+         Magnesium -0.01786800751 -0.99885059925
+   Color_intensity -0.00232714319 -0.03323867877
+ Alcalinity_of_ash  0.00467130058  0.02076619427
+           Proline -0.99982293652 -0.00876610433
+
+[A2 absolute] Presentation coefficients
+          Variable Original_abs_PC1 Rescaled_abs_PC1
+         Magnesium    0.01786800751    0.99885059925
+   Color_intensity    0.00232714319    0.03323867877
+ Alcalinity_of_ash    0.00467130058    0.02076619427
+           Proline    0.99982293652    0.00876610433
+
+[B] Standardised PCA differences
+                                                         Metric
+                                   Max absolute sdev difference
+ Max absolute explained variance difference (percentage points)
+             Max absolute coefficient difference (sign aligned)
+                   Max absolute score difference (sign aligned)
+             Value
+ 1.77635683940e-15
+ 4.26325641456e-14
+ 5.93969318174e-15
+ 3.44169137634e-14
+
+Sign flips: None 
+
+PC1 + PC2 cumulative explained variance (%)
+         Method    Original Proline_div1000
+ Unstandardised 99.98271461     96.04588300
+   Standardised 55.40633836     55.40633836
+
+Max absolute difference between standardised input matrices: 6.661338e-16 
+Proline variance after/before: 1e-06 
+Largest raw PC1 coefficient before: Proline 
+Largest raw PC1 coefficient after: Magnesium 
+Minimum gap between standardised eigenvalues: 0.02511384 
+All standardised differences < 1e-10 : TRUE 
