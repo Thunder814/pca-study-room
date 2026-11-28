@@ -10,23 +10,6 @@ $$('.point-slide').forEach(b=>b.addEventListener('click',()=>{
 }));
 $$('.slide-guide img').forEach(im=>im.addEventListener('click',()=>{$('zoom-img').src=im.src;$('zoom-img').alt=im.alt;$('zoom-caption').textContent=im.alt;$('zoom').showModal();}));
 
-const pts=[[-2,-.8],[-1,-.6],[1,.6],[2,.8]],M=window.lessonMath,ev=M.eig2(M.cov2(pts).S),a=ev.w.map(x=>ev.w[0]<0?-x:x),opt=Math.atan2(a[1],a[0])*180/Math.PI;
-const f=(n,d=6)=>Math.abs(n)<5e-12?(0).toFixed(d):n.toFixed(d);
-function docDraw(){
- const theta=+$('doc-angle').value,r=theta*Math.PI/180,w=[Math.cos(r),Math.sin(r)],scores=pts.map(x=>x[0]*w[0]+x[1]*w[1]),v=M.variance(scores),total=12;
- const residual=pts.map((x,i)=>x.map((xx,j)=>xx-scores[i]*w[j]));const sse=residual.flat().reduce((s,x)=>s+x*x,0);
- const cv=$('doc-canvas'),ctx=cv.getContext('2d'),cx=400,cy=230,scale=68,px=x=>cx+scale*x,py=y=>cy-scale*y;
- ctx.clearRect(0,0,800,460);ctx.fillStyle='#fffdf8';ctx.fillRect(0,0,800,460);ctx.lineWidth=1;ctx.strokeStyle='#d4d8d4';ctx.font='15px Arial';
- for(let t=-3;t<=3;t++){ctx.beginPath();ctx.moveTo(px(t),py(-2.7));ctx.lineTo(px(t),py(2.7));ctx.moveTo(px(-4.8),py(t));ctx.lineTo(px(4.8),py(t));ctx.stroke();ctx.fillStyle='#57635f';ctx.fillText(String(t),px(t)+4,py(0)+19);}
- function line(x,y,col,width=1,dash=[]){ctx.strokeStyle=col;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(px(x[0]),py(x[1]));ctx.lineTo(px(y[0]),py(y[1]));ctx.stroke();ctx.setLineDash([]);}
- line(w.map(x=>-3.3*x),w.map(x=>3.3*x),'#ac822d',3);
- pts.forEach((x,i)=>{const pr=w.map(z=>z*scores[i]);line(x,pr,'#9aaca6',1,[4,4]);[[x,'#294d5b'],[pr,'#ba852a']].forEach(([p,col])=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(px(p[0]),py(p[1]),6,0,2*Math.PI);ctx.fill();});ctx.fillStyle='#233a42';ctx.fillText('ABCD'[i],px(x[0])+10,py(x[1])-10);});
- $('doc-steps').innerHTML=`<p class="metric">θ=${f(theta,3)}° · a=(${f(w[0])}, ${f(w[1])})</p><div class="table-wrap"><table><thead><tr><th>酒 / Point</th><th>逐项相乘再相加 / Score</th><th>得分 t</th><th>t²</th></tr></thead><tbody>${pts.map((x,i)=>`<tr><td>${'ABCD'[i]}</td><td>${x[0]}×${f(w[0],4)} + ${x[1]}×${f(w[1],4)}</td><td>${f(scores[i])}</td><td>${f(scores[i]**2)}</td></tr>`).join('')}</tbody></table></div><p>得分均值为 0。投影样本方差 / score variance = Σt² ÷ 3 = <strong>${f(v)}</strong>。</p><p>总平方和 12 = 保留的 Σt² ${f(v*3)} + 垂直残差平方和 ${f(sse)}。相对平方误差 = ${f(sse/total)}。</p><p>固定数据的最大方差为 ${f(ev.values[0])}，在约 ${f(opt,4)}° 达到。The best direction maximises variance and minimises squared residuals.</p>`;
- window.v6Toy={theta,variance:v,sse,total,scores,optimalAngle:opt,eigenvalues:ev.values};
-}
-// Allow the analytic optimum rather than rounding it to a range-step grid.
-$('doc-angle').step='any';$('doc-angle').addEventListener('input',docDraw);$('doc-optimal').onclick=()=>{$('doc-angle').value=opt;docDraw();};docDraw();
-
 const prompts=[
  'Direction 1 · linear PCA · variable scales · retained components',
  '178 wines × 13 measurements · 99.98% vs 55.41% · different scales',

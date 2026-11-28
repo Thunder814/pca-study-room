@@ -17,10 +17,6 @@ function axis(id,xmin,xmax,ymin,ymax,xlab,ylab,equal=false){
  const point=(a,col='#33474e',size=5,shape=1)=>{ctx.fillStyle=col;ctx.beginPath();const x=px(a[0]),y=py(a[1]);if(shape===2)ctx.rect(x-size,y-size,2*size,2*size);else if(shape===3){ctx.moveTo(x,y-size-1);ctx.lineTo(x-size-1,y+size);ctx.lineTo(x+size+1,y+size);ctx.closePath();}else ctx.arc(x,y,size,0,2*Math.PI);ctx.fill();};
  return {ctx,px,py,line,point};
 }
-function drawScale(){const c=10**Number($('scale-power').value),vals=[500,1000,1500].map(x=>x/c);$('scale-output').innerHTML=`<p class="metric">c = ${fmt(c,3)}</p><p>新数据 / values：${vals.map(x=>fmt(x,6)).join(', ')}<br>均值 / mean：${fmt(1000/c,6)}；SD：${fmt(500/c,6)}<br>方差 / variance：${(250000/c**2).toPrecision(6)}</p><p><strong>z = −1, 0, 1；样本方差 = 1（始终不变）</strong></p>`;}
-$('scale-power').addEventListener('input',drawScale);drawScale();
-function drawToy(){const deg=+$('toy-angle').value,th=deg*Math.PI/180,a=[Math.cos(th),Math.sin(th)],t=toy.map(x=>dot(x,a)),v=variance(t),plot=axis('toy-canvas',-3.2,3.2,-3.2,3.2,'x1','x2',true);plot.line(a.map(x=>-4*x),a.map(x=>4*x),'#9b772d',3);toy.forEach((x,i)=>{const pr=a.map(v=>v*t[i]);plot.line(x,pr,'#aaa995',1,[4,4]);plot.point(x);plot.point(pr,'#bd8d29',4);plot.ctx.fillStyle='#25363a';plot.ctx.textAlign='left';plot.ctx.fillText('ABCD'[i],plot.px(x[0])+9,plot.py(x[1])-8);});$('toy-result').innerHTML=`<p class="metric">θ = ${deg}°；投影样本方差 = ${fmt(v)}</p><p>a = (${fmt(a[0])}, ${fmt(a[1])})<br>t = [${t.map(x=>fmt(x)).join(', ')}]<br>蓝点：原点；金点：投影位置。方差最大值为 6，在 45° 方向达到。Projected variance is maximised at 45°.</p>`;}
-$('toy-angle').addEventListener('input',drawToy);$('toy-best').onclick=()=>{$('toy-angle').value=45;drawToy();};drawToy();
 const shares={raw_original:[99.8091230491897,.173591562470575],raw_rescaled:[90.9105641165664,5.13531888757321],std_original:[36.1988480999263,19.2074902570089],std_rescaled:[36.1988480999263,19.2074902570089]};
 function drawFit(){const key=$('fit-choice').value,flip=$('flip-score').checked?-1:1,col=$('show-groups').checked,pts=data[key].map(x=>[flip*x[0],x[1]]),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys),dx=(xmax-xmin)*.08,dy=(ymax-ymin)*.12;const plot=axis('fit-canvas',xmin-dx,xmax+dx,ymin-dy,ymax+dy,`PC1 (${shares[key][0].toFixed(2)}%)`,`PC2 (${shares[key][1].toFixed(2)}%)`);pts.forEach((p,i)=>{const g=col?data.classes[i]:1;plot.point(p,col?['#222222','#b28a3e','#557d89'][g-1]:'#52696b',3.5,g);});$('fit-result').textContent=`178 瓶酒；PC1+PC2 = ${(shares[key][0]+shares[key][1]).toFixed(5)}%。${col?'● Cultivar 1；■ Cultivar 2；▲ Cultivar 3。':'隐藏品种标签，坐标没有改变。'}${flip<0?'PC1 已整体翻号。':''} 每种图使用各自的坐标范围；屏幕距离不能跨图直接比较。`;}
 ['fit-choice','show-groups','flip-score'].forEach(id=>$(id).addEventListener('change',drawFit));drawFit();
@@ -36,7 +32,7 @@ function drawOut(){const d=+$('out-distance').value,phi=+$('out-angle').value*Ma
 ['out-distance','out-angle'].forEach(id=>$(id).addEventListener('input',drawOut));drawOut();
 // Numeric helpers exposed for independent checks of the teaching widgets.
 window.lessonMath={variance,cov2,eig2,reconstruct,toy,base};
-window.addEventListener('resize',()=>{drawToy();drawFit();drawK();drawOut();});
+window.addEventListener('resize',()=>{drawFit();drawK();drawOut();});
 // Keep search feedback visible and make reading-all anchor jumps meaningful.
 const search=$('search'),nav=$('sidebar').querySelector('nav'),msg=document.createElement('p');msg.className='no-results';msg.hidden=true;msg.textContent='未找到相关章节 / No matching chapter';nav.after(msg);search.addEventListener('input',()=>{msg.hidden=[...nav.querySelectorAll('a')].some(a=>!a.hidden);});
 window.addEventListener('hashchange',()=>{if(document.body.classList.contains('all')){const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView();}});
