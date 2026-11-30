@@ -1,5 +1,18 @@
 /* Nine-module reader: generous reading rhythm without hiding the evidence. */
 body[data-edition="mastery"] { --read-ink:#24354a; }
+.paired-en {display:block;color:#314c62;font-size:1em;line-height:1.75;font-weight:400;letter-spacing:normal;text-transform:none;white-space:normal;overflow-wrap:anywhere;}
+p.paired-en {margin:8px 0 24px;padding:10px 15px;border-left:3px solid #aac5d4;background:#f1f6f9;border-radius:0 6px 6px 0;}
+p.paired-en::before {content:'EN';display:block;font-size:11px;letter-spacing:.08em;font-weight:700;color:#4a7087;margin-bottom:3px;}
+span.paired-en {margin-top:8px;font-size:.94em;}
+h1>.paired-en {font-size:19px;margin-top:12px;line-height:1.5;}
+h3>.paired-en {font-size:15px;}
+td>.paired-en {padding-top:7px;border-top:1px dashed #d4e0e8;margin-top:10px;}
+.zh-only .paired-en {display:none!important;}
+.bilingual-notice {border:1px solid #b5c9d6;background:#eaf3f7;padding:15px 20px;border-radius:10px;margin:18px 0 24px;font-weight:650;}
+.bilingual-notice p.paired-en {padding:0;border:0;background:none;margin:5px 0 0;}
+.bilingual-notice p.paired-en::before {display:none;}
+#sidebar nav .paired-en {font-size:12px;line-height:1.4;margin-top:5px;color:inherit;}
+#language {max-width:290px;}
 .chapter {line-height:1.85;}
 .chapter h1 {letter-spacing:-.025em;line-height:1.35;}
 .chapter h2 {margin-top:2.6rem;line-height:1.45;}
@@ -57,6 +70,7 @@ body[data-edition="mastery"] { --read-ink:#24354a; }
 #mini-canvas {width:100%;height:auto;border-radius:10px;border:1px solid #dde5ed;}
 #mini-result {font-variant-numeric:tabular-nums;line-height:1.8;}
 @media(max-width:700px){
+ h1>.paired-en {font-size:17px;}p.paired-en {padding:10px 12px;font-size:15px;}#language {max-width:230px;}
  .formula-card,.r-evidence,.selftests,.author-view,.plan-flow,.viva-exam {padding:15px;margin:22px 0;}
  .concept {margin:24px 0;}.concept>h3 {font-size:1.15rem;}
  .takeaway {padding:12px 14px;}.chapter table {font-size:.88rem;}
@@ -65,6 +79,7 @@ body[data-edition="mastery"] { --read-ink:#24354a; }
  .viva-question {padding:13px 12px;}.rating button {flex:1;}
 }
 @media print {
+ .paired-en {color:#263c4b;}p.paired-en {break-inside:avoid;font-size:10pt;}#sidebar .paired-en {display:none;}
  .chapter[hidden] {display:block!important;}
  .concept,.formula-card,.author-view,.r-evidence,.selftests,.viva-question {break-inside:auto;}
  .concept>h3,.formula-card>h3,.r-evidence>h3 {break-after:avoid;}

@@ -47,7 +47,7 @@ $('viva-draw').onclick=()=>{
  const deadline=Date.now()+5000;window.masteryExam={ids:examIds,ready:false,deadline};
  examIds.forEach((id,index)=>{
   const original=$('vq-'+id),card=document.createElement('article');card.className='exam-card';
-  const title=document.createElement('h3');title.textContent=`第 ${index+1} 题 · ${original.querySelector('summary').textContent}`;
+  const title=document.createElement('h3');title.textContent=`第 ${index+1} 题 · `;original.querySelector('summary').childNodes.forEach(node=>title.appendChild(node.cloneNode(true)));
   const button=document.createElement('button');button.textContent='先思考，再展开参考答案';button.disabled=true;button.className='reveal-answer';button.setAttribute('aria-expanded','false');
   const answer=original.querySelector('.viva-content').cloneNode(true);answer.hidden=true;answer.id='exam-answer-'+index;button.setAttribute('aria-controls',answer.id);
   button.onclick=()=>{answer.hidden=!answer.hidden;button.setAttribute('aria-expanded',String(!answer.hidden));button.textContent=answer.hidden?'展开参考答案':'收起参考答案';};
