@@ -9,7 +9,6 @@ h3>.paired-en {font-size:15px;}
 td>.paired-en {padding-top:7px;border-top:1px dashed #d4e0e8;margin-top:10px;}
 .zh-only .paired-en {display:none!important;}
 .bilingual-notice {border:1px solid #b5c9d6;background:#eaf3f7;padding:15px 20px;border-radius:10px;margin:18px 0 24px;font-weight:650;}
-.continuation-note {padding:14px 20px;background:#f1f5f7;border-left:3px solid #527a8d;margin:22px 0;}
 .bilingual-notice p.paired-en {padding:0;border:0;background:none;margin:5px 0 0;}
 .bilingual-notice p.paired-en::before {display:none;}
 #sidebar nav .paired-en {font-size:12px;line-height:1.4;margin-top:5px;color:inherit;}
