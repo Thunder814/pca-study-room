@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback;}catch{return fallback;}};
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
+if($('mini-canvas')){
 const pts=[[-2,-.8],[-1,-.6],[1,.6],[2,.8]];
 const bestAngle=.5*Math.atan2(2*4.4/3,(10-2)/3)*180/Math.PI;
 function drawMini(){
@@ -26,11 +27,12 @@ function drawMini(){
 }
 $('mini-angle').addEventListener('input',drawMini);
 $('mini-best').onclick=()=>{$('mini-angle').value=bestAngle;drawMini();};drawMini();
+}
 
-const stageKey='pca-mastery9-stages-v1';let stages=read(stageKey,{});
+const stageKey='pca-continuation-stages-v1';let stages=read(stageKey,{});
 function stageStatus(ok=true){const n=$$('[data-stage]').filter(x=>x.checked).length;$('study-status').textContent=`四阶段已完成 ${n} / 4。${ok?'记录保存在当前浏览器。':'此浏览器未允许保存，当前页面仍可使用。'}`;}
 $$('[data-stage]').forEach(input=>{input.checked=!!stages[input.dataset.stage];input.onchange=()=>{stages[input.dataset.stage]=input.checked?new Date().toISOString():null;stageStatus(save(stageKey,stages));};});stageStatus();
-const ratingKey='pca-mastery9-viva-ratings-v1';let ratings=read(ratingKey,{});
+const ratingKey='pca-continuation-viva-ratings-v1';let ratings=read(ratingKey,{});
 function updateRatings(){
  $$('[data-rating-status]').forEach(el=>{const r=ratings[el.dataset.ratingStatus];el.textContent=r==='mastered'?'✓ 已稳过（自评）':r==='practise'?'↻ 需再练':'尚未自评';});
  $$('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',String(ratings[b.dataset.q]===b.dataset.rate)));
