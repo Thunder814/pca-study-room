@@ -1,0 +1,77 @@
+/* Nine-module reader: generous reading rhythm without hiding the evidence. */
+body[data-edition="mastery"] { --read-ink:#24354a; }
+.chapter {line-height:1.85;}
+.chapter h1 {letter-spacing:-.025em;line-height:1.35;}
+.chapter h2 {margin-top:2.6rem;line-height:1.45;}
+.chapter h3 {line-height:1.5;}
+.concept {margin:2rem 0 2.6rem;}
+.concept>h3 {font-size:1.3rem;color:#123b56;border-bottom:1px solid #dce4eb;padding-bottom:.65rem;}
+.takeaway {position:static;inset:auto;width:auto;max-width:100%;padding:15px 20px;margin:20px 0;background:#edf4f7;border-left:3px solid #37718a;border-radius:0 8px 8px 0;color:#294659;overflow:visible;transform:none;box-shadow:none;z-index:auto;}
+.takeaway>b {font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;}
+.takeaway p {margin:.4rem 0 0;font-size:.98rem;line-height:1.65;}
+.zh-only .takeaway {display:none;}
+.formula-card {background:#fafbfd;border:1px solid #dce3eb;border-radius:12px;padding:18px 22px;margin:22px 0;}
+.formula-card h3 {margin-top:0;}
+.formula-card .equation {font-size:1.12rem;line-height:1.8;overflow-x:auto;white-space:normal;overflow-wrap:anywhere;}
+.worked {padding:14px 16px;border-radius:8px;background:#fff5df;}
+.author-view {padding:20px 24px;margin:30px 0;background:#f4f0e9;border:1px solid #e2d4bd;border-radius:12px;}
+.author-view h3 {margin-top:0;color:#705024;}
+.selftests {margin:30px 0;padding:18px 22px;border:1px solid #b4cbbf;border-radius:12px;background:#f2f8f4;}
+.selftests h3 {margin-top:0;color:#295d44;}
+.selftests details,.viva-question {background:#fff;border:1px solid #dce4e9;border-radius:8px;margin:12px 0;padding:14px 18px;}
+.selftests summary,.viva-question summary {font-weight:650;cursor:pointer;line-height:1.65;}
+.r-evidence {margin:30px 0;border:1px solid #bdccd9;border-radius:14px;padding:22px 24px;background:#f7fafc;}
+.r-evidence>h3 {margin-top:0;}
+.r-evidence h4 {margin:24px 0 10px;}
+.r-evidence pre {display:block;max-width:100%;overflow:auto;white-space:pre;font-size:.9rem;line-height:1.65;border-radius:8px;padding:18px;background:#172c3d;color:#edf4fa;}
+.read-only,.evidence-source {color:#536778;font-size:.9rem;}
+.evidence-source {border-left:2px solid #9caebb;padding-left:12px;}
+.table-wrap {max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.chapter table {width:100%;font-size:.96rem;}
+.chapter td,.chapter th {overflow-wrap:anywhere;}
+.plan-flow {padding:18px 22px;background:#f5f7fb;border-radius:12px;margin:20px 0;}
+.plan-flow h3 {margin-top:0;}
+.plan-flow li {padding-left:.35rem;margin:10px 0;}
+.study-route {padding:20px;border:1px solid #bdccd9;border-radius:12px;background:#f6f9fc;}
+.study-route label {display:block;padding:12px;border-bottom:1px solid #dce4ed;cursor:pointer;}
+.study-route input {accent-color:#245678;width:18px;height:18px;vertical-align:middle;margin-right:10px;}
+#study-status,#viva-progress {font-size:.9rem;color:#536778;}
+.viva-exam {padding:22px 26px;background:#eef4f8;border:1px solid #b7c9d8;border-radius:14px;margin:25px 0;}
+.viva-exam h2 {margin-top:0;}
+.viva-exam>label {display:block;margin:14px 0;}
+#viva-draw {background:#173e59;color:white;padding:12px 20px;}
+#viva-countdown {font-weight:650;min-height:2em;}
+.exam-card {border:1px solid #c2d0dc;background:white;padding:18px 20px;border-radius:10px;margin:15px 0;}
+.exam-card h3 {margin-top:0;}
+.reveal-answer:disabled {cursor:wait;opacity:.55;}
+.viva-content {margin-top:18px;}
+.viva-content[hidden] {display:none!important;}
+.answer-en {background:#edf3f7;border-left:3px solid #446d88;padding:14px 18px;margin:16px 0;line-height:1.7;}
+.rating {display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #e4e9ed;padding-top:15px;}
+.rating button {font-size:.88rem;min-height:42px;}
+.rating button[aria-pressed="true"] {background:#245678;color:white;border-color:#245678;}
+.rating span {font-size:.88rem;color:#526777;}
+.viva-category {margin-top:30px;color:#28546e;}
+.rehearsal-script {padding:14px 0;border-bottom:1px solid #dde3e9;}
+.rehearsal-script .speech {margin-left:0;margin-right:0;}
+#mini-canvas {width:100%;height:auto;border-radius:10px;border:1px solid #dde5ed;}
+#mini-result {font-variant-numeric:tabular-nums;line-height:1.8;}
+@media(max-width:700px){
+ .formula-card,.r-evidence,.selftests,.author-view,.plan-flow,.viva-exam {padding:15px;margin:22px 0;}
+ .concept {margin:24px 0;}.concept>h3 {font-size:1.15rem;}
+ .takeaway {padding:12px 14px;}.chapter table {font-size:.88rem;}
+ .exam-card {padding:14px 12px;}.study-route {padding:12px;}
+ .chapter h1 {font-size:1.65rem;}.r-evidence pre {padding:12px;font-size:.8rem;}
+ .viva-question {padding:13px 12px;}.rating button {flex:1;}
+}
+@media print {
+ .chapter[hidden] {display:block!important;}
+ .concept,.formula-card,.author-view,.r-evidence,.selftests,.viva-question {break-inside:auto;}
+ .concept>h3,.formula-card>h3,.r-evidence>h3 {break-after:avoid;}
+ .takeaway {display:block!important;break-inside:avoid;}
+ .r-evidence pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f2f4;color:#172c3d;}
+ .table-wrap {overflow:visible;}.chapter table {font-size:9pt;}
+ .rating,.viva-exam,.study-route input {display:none!important;}
+ .viva-question .viva-content {display:block!important;}
+ .r-evidence,.formula-card,.author-view {padding:10px;border-radius:0;}
+}
